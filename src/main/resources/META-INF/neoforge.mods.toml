@@ -5,12 +5,16 @@ issueTrackerURL="https://github.com/jjtjtyt6644/Maglev-Rail-Fix/issues"
 
 [[mods]]
 modId="maglevfix"
-version="1.0.0"
-displayName="Maglev Rail Fix"
+version="2.0.0"
+displayName="Maglev Rail"
 logoFile="maglevfix_logo.png"
 authors="jjtjtyt6644"
 displayURL="https://github.com/jjtjtyt6644/Maglev-Rail-Fix"
-description='''Fixes Alex's Caves magnetic levitation rails on 1.21.1: minecarts now float and move on your screen instead of freezing, and you no longer get flung when getting off.'''
+description='''Fast, floating maglev trains for Create + Alex's Caves.
+
+/maglev build - builds a station and a 4-car L0-style maglev, then lays an 8 km elevated guideway by itself.
+Autodrive with the included schedule, trains up to 360 km/h, magnetic spark effects.
+Also fixes Alex's Caves magnetic levitation rails freezing minecarts on 1.21.1.'''
 
 [[dependencies.maglevfix]]
     modId="neoforge"
@@ -21,3 +25,17 @@ description='''Fixes Alex's Caves magnetic levitation rails on 1.21.1: minecarts
 
 [[mixins]]
 config="maglevfix.mixins.json"
+
+[[dependencies.maglevfix]]
+    modId="create"
+    type="optional"
+    versionRange="[6.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.maglevfix]]
+    modId="alexscaves"
+    type="optional"
+    versionRange="[2.0,)"
+    ordering="NONE"
+    side="BOTH"

@@ -4,7 +4,12 @@ import dev.maglevfix.mixin.AbstractMinecartAccessor;
 import dev.maglevfix.mixin.EntityInvoker;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
@@ -23,9 +28,14 @@ public class MaglevFix {
     private static Entity pending;
     private static int pendingSteps;
 
-    public MaglevFix() {
+    public MaglevFix(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.SERVER, MaglevConfig.SPEC);
         NeoForge.EVENT_BUS.addListener(EntityTickEvent.Pre.class, MaglevFix::pre);
         NeoForge.EVENT_BUS.addListener(EntityTickEvent.Post.class, MaglevFix::post);
+        NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, e -> MaglevCommands.register(e.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, e -> {
+            if (MaglevConfig.BOOST.get()) CreateSpeed.apply(MaglevConfig.TOP_SPEED.get(), MaglevConfig.ACCELERATION.get());
+        });
     }
 
     private static void pre(EntityTickEvent.Pre event) {
