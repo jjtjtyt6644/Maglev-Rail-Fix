@@ -1,95 +1,51 @@
-<p align="center">
-  <img src="logo.png" width="160" alt="Maglev Rail logo">
-</p>
+<p align="center"><img src="logo.png" width="96" alt="Maglev Rails Fix"></p>
 
-<h1 align="center">Maglev Rail</h1>
+<h1 align="center">Maglev Rails Fix</h1>
 
-<p align="center">
-  Fast, floating maglev trains for <b>Create</b> + <b>Alex's Caves</b> on <b>NeoForge 1.21.1</b>.<br>
-  One command builds a station, a 4-car bullet train and kilometres of elevated guideway. Hop in and let it drive.
-</p>
-
-<p align="center">
-  <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-1.21.1-62b47a">
-  <img alt="Loader" src="https://img.shields.io/badge/NeoForge-21.1.x-e8792b">
-  <img alt="Create" src="https://img.shields.io/badge/Create-6.0-f0c040">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey">
-</p>
-
-<p align="center">
-  <img src="docs/train.png" alt="The 4-car maglev: side view and top view">
-</p>
+<p align="center"><b>Makes Alex's Caves magnetic levitation rails work with minecarts on NeoForge 1.21.1.</b><br>
+Tiny client-side fix - no blocks, no items, no config.</p>
 
 ---
 
-## ✨ Features
+## The bug
 
-- 🚄 **`/maglev build`** builds everything for you:
-  - a start station with a canopy, a safety line and a station block that's already bound to the track
-  - a **121-block, 4-car train** styled after Japan's L0 Series: a long tapered nose at both ends, a blue stripe, panoramic windows and a sky-light roof
-  - an **elevated U-shaped guideway** with alternating blue/red magnet coils in the walls, glowing guide strips and concrete piers. It goes through mountains and over oceans.
-  - the line **builds itself 8 km east**, a few chunks at a time, with a terminal station at the far end
-- 🤖 **Autodrive**: a ready-made **Maglev Autopilot** schedule and a villager conductor already in the cab. The train shuttles between the two stations by itself while you sit back and watch the scenery.
-- ⚡ **Fast**: raises Create's train limits to **100 blocks/s (360 km/h)**. You can change it with `/maglev speed`.
-- 🧲 **Floats**: the guideway walls hide the wheels, and magnetic sparks crackle under every train.
-- 🔧 **Alex's Caves fix**: magnetic levitation rails no longer freeze your minecart or fling you off it on 1.21.1.
+In **Alex's Caves** for 1.21.1, riding a minecart on **magnetic levitation rails** is broken:
 
-## 🎮 Commands
+- the cart **doesn't float or move on your screen** - it looks frozen while you ride
+- when you get off you're **launched** somewhere else, and the cart **stays behind** where it froze
 
-Needs operator / cheats (permission level 2).
+### Why it happens
 
-| Command | What it does |
+Alex's Caves cancels the whole minecart tick while a cart is over a levitation rail - on the client too. That skips the step where your game moves the cart towards the position the server sent, so on your screen the cart stops while the server keeps moving it. When you dismount, you snap to the real position.
+
+### The fix
+
+On the client, when a cart's tick was cancelled but it still had a pending move from the server, Maglev Rails Fix applies that move. Carts glide along the levitation rails smoothly and you get off where you actually are. Nothing else is changed.
+
+## Install
+
+| | |
 |---|---|
-| `/maglev` | Shows help |
-| `/maglev build` | Builds the station + train where you stand (heading **east**, on your **south** side), then lays 8 km of guideway |
-| `/maglev more` | Extends the line another 4 km |
-| `/maglev stop` | Stops the guideway builder |
-| `/maglev speed <blocks/s>` | Sets train top speed (e.g. `150`) |
+| Minecraft | 1.21.1 |
+| Loader | NeoForge 21.1+ |
+| Needs | Alex's Caves 2.0+ (the mod does nothing without it) |
+| Client | **required** (the fix runs on your game) |
+| Server | optional - harmless if installed |
 
-## 🚀 Quick start
+1. Download the jar from [Releases](https://github.com/jjtjtyt6644/Maglev-Rail-Fix/releases) (or Modrinth).
+2. Put it in your `mods` folder next to Alex's Caves.
 
-1. Stand on open ground. For the best view, stand somewhere a bit high, like a hill or a pillar.
-2. Run `/maglev build`. You get a **Maglev Autopilot** schedule item.
-3. Right-click the **station block** in the platform floor, type the name **`Maglev West`**, then press **Assemble Train**.
-4. Wait for the line to finish (the chat shows progress). At the far end, rename that station to **`Maglev East`**.
-5. Right-click the **Conductor** villager (in the front cab) with the **Maglev Autopilot**. The train now drives back and forth by itself.
-6. Sit in any seat and enjoy the ride. 🎢
+## Looking for maglev trains?
 
-To drive it yourself instead, right-click the **controls** in either cab and use **W/S**.
+This mod **only fixes the Alex's Caves levitation rails**. If you want fast floating maglev **trains**, stations, a builder and autopilot for Create, that's a separate mod: **[Maglev Rail](https://github.com/jjtjtyt6644/Maglev-Rail)**. The two work fine together.
 
-## 📦 Install
+## Building
 
-1. Install **NeoForge 1.21.1**, **Create 6** and **Alex's Caves** (with Citadel).
-2. Download `maglevrail-1.21.1-x.x.x.jar` from [Releases](../../releases/latest).
-3. Put it in the `mods` folder on the **server and every client**. The builder and speed settings run on the server, and the rail fix runs on the client.
-
-Create and Alex's Caves are optional dependencies, so the mod won't crash without them, but the builder needs both.
-
-## ⚙️ Config
-
-`serverconfig/maglevfix-server.toml` in each world:
-
-| Setting | Default | |
-|---|---|---|
-| `boostCreateTrains` | `true` | Apply the speed values to Create when the server starts |
-| `topSpeed` | `100.0` | Train top speed in blocks/s |
-| `acceleration` | `10.0` | Blocks/s² |
-
-## 🛠 Building from source
-
-```bash
-git clone https://github.com/jjtjtyt6644/Maglev-Rail-Fix.git
-cd Maglev-Rail-Fix
-python tools/gen_maglev.py src/main/resources docs/train.png   # regenerate the builder functions
+```
 ./gradlew build
 ```
-
-Needs Java 21. Train and guideway designs live in `tools/gen_maglev.py`. Change it, regenerate, rebuild.
-
-## Credits
-
-Built for **Create** (Creators of Create) and **Alex's Caves** (AlexModGuy and team). This is an unofficial addon and isn't affiliated with either.
+Needs Java 21. The jar ends up in `build/libs/`.
 
 ## License
 
-[MIT](LICENSE)
+MIT - see [LICENSE](LICENSE).
